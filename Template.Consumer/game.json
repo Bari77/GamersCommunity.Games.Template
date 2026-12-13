@@ -1,0 +1,13 @@
+{
+  "slug": "template",
+  "title": "Template",
+  "genre": "MMORPG",
+  "front": { "remote": "template", "module": "./Routes", "export": "GAME_ROUTES", "logo": "favicon.svg" },
+  "navigation": [
+    { "path": "/sheet", "label": { "en": "My profile", "fr": "Ma fiche" } }
+  ],
+  "resources": [
+    { "name": "Health", "type": "INFRA", "public": ["Check"] },
+    { "name": "Items", "public": ["List", "Get"] }
+  ]
+}

@@ -79,8 +79,10 @@ npm run start:api
 
 ### Gateway stance
 
-The Template microservice (`Id: template`, queue `template_queue`, demo `Items` List/Get) is **not** registered on the main **GamersCommunity.Gateway**. Local game-full uses the compose **DevGateway** image only. When you promote a real game from this scaffold, add its microservice block to Gateway `appsettings*.json` and refresh `contracts/federation.contract.json` — do not expect `template` routes on shared Platform/Gateway stacks.
+A game registers itself: at startup its consumer announces `Template.Consumer/game.json` (title, genre, front, menu, public and private actions) and the platform does the rest. Neither Platform nor Gateway has to change. Set the public URL of the front with `GameRegistration:FrontUrl` (`GameRegistration__FrontUrl` as an environment variable).
+
+The Template itself must never appear on the platform: its settings carry `"Enabled": false`, which `gc-create-game` turns on for a real game. Local game-full uses the compose **DevGateway** image.
 
 ## Shell integration
 
-See `contracts/federation.contract.json` and `contracts/openapi.yaml`.
+See `Template.Consumer/game.json` and `contracts/openapi.yaml`.
