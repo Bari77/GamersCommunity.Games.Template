@@ -9,6 +9,7 @@
         "start:api": "ng serve --port 4202 --configuration api",
         "prebuild": "node prebuild.js",
         "build": "ng build",
+        "test:e2e": "node --test \"e2e/*.test.mjs\"",
         "lint": "prettier --check . && eslint .",
         "lint:fix": "prettier --write . && eslint . --fix",
         "watch": "node prebuild.js && ng build --watch --configuration development",
@@ -67,6 +68,7 @@
         "@bari77/gc-workspace-editor": "^2.2.0",
         "@softarc/native-federation-orchestrator": "^4.2.2",
         "eslint": "^9.39.5",
+        "playwright-core": "^1.66.0",
         "prettier": "^3.9.10",
         "typescript": "~5.9.2"
     },
