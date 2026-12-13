@@ -40,7 +40,8 @@ public class ConsumerTests(ConsumerFixture consumer)
                         action,
                         new { },
                         caller: Guid.NewGuid(),
-                        publicId: Guid.NewGuid(),
+                        // Items has no PublicId. A game whose entities have one sends publicId: Guid.NewGuid() instead.
+                        id: int.MaxValue,
                         type: Enum.Parse<BusServiceTypeEnum>(resource.Type));
                 }
                 catch (RpcException ex) when (!FaultCodes.Contains(ex.Code))
