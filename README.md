@@ -86,3 +86,14 @@ The Template itself must never appear on the platform: its settings carry `"Enab
 ## Shell integration
 
 See `Template.Consumer/game.json` and `contracts/openapi.yaml`.
+
+## Deploy
+
+A tag deploys the game's two images, `template-consumer` and `template-front` (`.github/workflows/cd.yml`):
+
+- `staging/x.y.z` → `:x.y.z-staging` and `:staging`, built with `Template.Front/src/environments/environment.staging.ts`
+- `release/x.y.z` → `:x.y.z` and `:latest`, built with `environment.prod.ts`
+
+On the server, `deploy/compose.yml` adds both containers to an environment of the platform: the front answers under
+`https://<FRONT_HOST>/games/template`, which is the `FrontUrl` the consumer announces. See
+`GamersCommunity.Local/deploy/README.md` and `GamersCommunity.DevKit/docs/DEPLOYMENT.md`.

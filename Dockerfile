@@ -1,31 +1,35 @@
-# Build from this game repo only (Core from GitHub NuGet Packages).
-
-FROM mcr.microsoft.com/dotnet/runtime:10.0 AS base
-WORKDIR /app
+# syntax=docker/dockerfile:1
+# Template consumer image. Build context: the repository root.
+#   docker build --secret id=github_token,env=GITHUB_TOKEN -t gamerscommunity/template-consumer .
+# The token (read:packages) restores GamersCommunity.Core from GitHub Packages; as a secret it never lands in a layer.
+# compose.yml passes it as the GITHUB_TOKEN build argument instead, which Podman builds accept everywhere.
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
-ARG BUILD_CONFIGURATION=Release
 ARG GITHUB_TOKEN=
 WORKDIR /src
 
-COPY nuget.config ./
+COPY nuget.config Directory.Build.props stylecop.json .editorconfig ./
 COPY Template.Consumer/Template.Consumer.csproj Template.Consumer/
 COPY Template.Database/Template.Database.csproj Template.Database/
-
-RUN if [ -n "$GITHUB_TOKEN" ]; then \
-      dotnet nuget update source github \
-        --username "x-access-token" \
-        --password "$GITHUB_TOKEN" \
-        --store-password-in-clear-text; \
+RUN --mount=type=secret,id=github_token,env=GITHUB_TOKEN_SECRET \
+    TOKEN="${GITHUB_TOKEN_SECRET:-$GITHUB_TOKEN}"; \
+    if [ -n "$TOKEN" ]; then \
+      dotnet nuget update source github --configfile nuget.config \
+        --username x-access-token --password "$TOKEN" --store-password-in-clear-text; \
     fi \
-    && dotnet restore "Template.Consumer/Template.Consumer.csproj"
+    && dotnet restore Template.Consumer/Template.Consumer.csproj \
+    && rm -f nuget.config
 
 COPY Template.Consumer/ Template.Consumer/
 COPY Template.Database/ Template.Database/
-WORKDIR /src/Template.Consumer
-RUN dotnet publish "Template.Consumer.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+RUN dotnet publish Template.Consumer/Template.Consumer.csproj -c Release -o /app/publish --no-restore /p:UseAppHost=false
 
-FROM base AS final
+FROM mcr.microsoft.com/dotnet/runtime:10.0 AS final
+ARG VERSION=
+LABEL org.opencontainers.image.title="gamerscommunity-template-consumer" org.opencontainers.image.version="${VERSION}"
+ENV DOTNET_ENVIRONMENT=Docker
 WORKDIR /app
-COPY --from=build /app/publish .
+RUN chown app:app /app
+COPY --from=build --chown=app:app /app/publish .
+USER app
 ENTRYPOINT ["dotnet", "Template.Consumer.dll"]
