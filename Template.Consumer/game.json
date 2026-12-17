@@ -9,5 +9,6 @@
   "resources": [
     { "name": "Health", "type": "INFRA", "public": ["Check"] },
     { "name": "Items", "public": ["List", "Get"] }
-  ]
+  ],
+  "notifications": []
 }

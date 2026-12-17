@@ -87,6 +87,15 @@ The Template itself must never appear on the platform: its settings carry `"Enab
 
 See `Template.Consumer/game.json` and `contracts/openapi.yaml`.
 
+### Notifications
+
+The game sends notifications through the platform notification center (the shell's bell), never its own. Declare each
+kind in the `notifications` of `game.json` (`key`, `label` with `en`, optional `description`, `enabledByDefault`):
+players turn each kind, or the whole game, on or off in the bell's settings. Then inject `IGameNotifier`
+(registered by `AddGameRegistration`) and call `NotifyAsync` after the change is saved, with the Platform user ids of
+the recipients and a path inside the game. See `GameNotificationTypeManifest` and `GameNotification` in Core
+(`docs/GAME_NOTIFICATIONS.md`); WorldOfWarcraft's `GuildNotifications` is a full example.
+
 ## Deploy
 
 A tag deploys the game's two images, `template-consumer` and `template-front` (`.github/workflows/cd.yml`):
