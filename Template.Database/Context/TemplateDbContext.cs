@@ -1,3 +1,4 @@
+using GamersCommunity.Core.Outbox;
 using Microsoft.EntityFrameworkCore;
 using Template.Database.Models;
 
@@ -15,6 +16,8 @@ public partial class TemplateDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.AddOutbox();
+
         modelBuilder.Entity<Item>(entity =>
         {
             entity.ToTable("Items");

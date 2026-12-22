@@ -1,6 +1,7 @@
 using GamersCommunity.Core.Games;
 using GamersCommunity.Core.Hosting;
 using GamersCommunity.Core.Logging;
+using GamersCommunity.Core.Outbox;
 using GamersCommunity.Core.Services;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -41,6 +42,7 @@ public class Program
                 services.AddScoped<HealthService>();
                 services.AddHostedService<PlatformEventsSubscriber>();
                 services.AddGameRegistration(context.Configuration);
+                services.AddOutbox<TemplateDbContext>();
             },
             afterMigrate: async (db, sp, _) =>
             {

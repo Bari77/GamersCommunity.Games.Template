@@ -87,6 +87,12 @@ The Template itself must never appear on the platform: its settings carry `"Enab
 
 See `Template.Consumer/game.json` and `contracts/openapi.yaml`.
 
+### Events that must not be lost
+
+`AddOutbox` keeps the game's notifications, Whispers channel requests and integration events in the game's database until
+RabbitMQ confirms them. To send an event of your own, inject `IOutbox` and add it before the `SaveChangesAsync` of the
+change it describes. See Core's `docs/INTEGRATION_EVENTS.md`.
+
 ### Notifications
 
 The game sends notifications through the platform notification center (the shell's bell), never its own. Declare each
