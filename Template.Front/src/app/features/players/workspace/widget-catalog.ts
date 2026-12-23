@@ -1,4 +1,4 @@
-import { WidgetCatalog } from "@bari77/gc-widgets";
+import { WidgetCatalog } from "@gamerscommunity-dev/gc-widgets";
 
 export const TEMPLATE_WIDGETS = {
     items: "items",

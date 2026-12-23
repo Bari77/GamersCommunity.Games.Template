@@ -1,13 +1,13 @@
 import { ApplicationConfig, provideZoneChangeDetection } from "@angular/core";
 import { provideRouter } from "@angular/router";
 import { provideHttpClient } from "@angular/common/http";
-import { GC_ENVIRONMENT } from "@bari77/gc-sdk";
+import { GC_ENVIRONMENT } from "@gamerscommunity-dev/gc-sdk";
 import { environment } from "../environments/environment";
 import { routes } from "./app.routes";
 import { providePlaygroundUi } from "./playground/provide-playground-ui";
 
 // When a PlayersService (resolve + load) exists, register provideGameRemoteKernel from
-// @bari77/gc-sdk on app.config AND on the exported federation routes parent providers —
+// @gamerscommunity-dev/gc-sdk on app.config AND on the exported federation routes parent providers —
 // see DevKit docs/ARCHITECTURE.md « Game remote kernel ». The shell never runs remote app.config.
 
 export const appConfig: ApplicationConfig = {

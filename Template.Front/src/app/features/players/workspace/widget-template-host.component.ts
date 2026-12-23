@@ -1,6 +1,6 @@
 import { Component, computed, input } from "@angular/core";
-import { SkeletonComponent } from "@bari77/gc-ui";
-import { WidgetDefDirective } from "@bari77/gc-widgets";
+import { SkeletonComponent } from "@gamerscommunity-dev/gc-ui";
+import { WidgetDefDirective } from "@gamerscommunity-dev/gc-widgets";
 import { WORKSPACE_PREVIEW_ITEMS } from "./preview-player";
 
 /** Declares every game widget template for the player sheet and the workspace editor. */
