@@ -1,4 +1,5 @@
 using GamersCommunity.Core.Outbox;
+using GamersCommunity.Core.Platform;
 using Microsoft.EntityFrameworkCore;
 using Template.Database.Models;
 
@@ -17,23 +18,13 @@ public partial class TemplateDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.AddOutbox();
+        modelBuilder.AddPlatformUserSnapshots();
 
         modelBuilder.Entity<Item>(entity =>
         {
             entity.ToTable("Items");
             entity.HasKey(e => e.Id);
             entity.Property(e => e.Entitled).HasMaxLength(200).IsRequired();
-        });
-
-        modelBuilder.Entity<PlatformUserSnapshot>(entity =>
-        {
-            entity.ToTable("PlatformUserSnapshot");
-            entity.HasKey(e => e.PlatformUserPublicId);
-            entity.Property(e => e.PlatformUserPublicId).ValueGeneratedNever();
-            entity.Property(e => e.Nickname).HasMaxLength(50).IsRequired();
-            entity.Property(e => e.Discriminator).HasMaxLength(8).IsRequired();
-            entity.Property(e => e.AvatarUrl).HasMaxLength(512).IsRequired();
-            entity.Property(e => e.UpdatedAt).HasColumnType("datetime");
         });
     }
 }
