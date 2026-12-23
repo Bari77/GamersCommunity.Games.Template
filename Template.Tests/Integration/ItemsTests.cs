@@ -1,3 +1,4 @@
+using GamersCommunity.Core.Tests;
 using Xunit;
 
 namespace Template.Tests.Integration;
