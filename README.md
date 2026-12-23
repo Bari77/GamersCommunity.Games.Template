@@ -2,7 +2,7 @@
 
 Canonical **generic game scaffold** for GamersCommunity (Items demo only — no Blizzard / game-specific APIs).
 
-Cloned and renamed by `@bari77/gc-create-game` (`npx @bari77/gc-create-game YourGame`). Do not use this repo as a live game; treat it as the upstream template.
+Cloned and renamed by `@gamerscommunity-dev/gc-create-game` (`npx @gamerscommunity-dev/gc-create-game YourGame`). Do not use this repo as a live game; treat it as the upstream template.
 
 Identity baked into this tree: Pascal `Template`, id/kebab/camel `template`, queue `template_queue`, compose `gc-template-dev`, ports front `4202` / gateway `8082`, CSS prefix `tpl`.
 
@@ -49,7 +49,7 @@ npm start
 
 ## Customisable widget layout
 
-`@bari77/gc-widgets` ships the page rail, the gridster grid, the catalog picker and the settings
+`@gamerscommunity-dev/gc-widgets` ships the page rail, the gridster grid, the catalog picker and the settings
 form. The demo lives at `/template/sheet` and covers the three ways to plug a widget in: one
 rendered by a `gcWidget` template that reads the game API (`items`), one whose whole content comes
 from the generated settings form (`notes`), and one the package draws by itself (`gc-links`).
@@ -59,7 +59,7 @@ is `Template.Front/config/player/workspace.default.json`. A game swaps them for 
 (`guild`, `team`, …) and persists the workspace — WoW keeps it as JSON in `Player.LayoutJson`
 and reloads it with `parseWorkspace`. The demo only holds it in memory, so a refresh resets the layout.
 
-Validate or edit defaults with `@bari77/gc-workspace-editor` (`npm run workspace:validate`, `workspace:edit`).
+Validate or edit defaults with `@gamerscommunity-dev/gc-workspace-editor` (`npm run workspace:validate`, `workspace:edit`).
 
 Widgets ship raw `.ts`, so the package must stay in the `skip` list of `federation.config.mjs` and in
 the `include` of `tsconfig.app.json` to go through the Angular compiler.

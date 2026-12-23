@@ -1,6 +1,6 @@
 import { Component, computed, inject, resource } from "@angular/core";
 import { NbCardModule } from "@nebular/theme";
-import { SkeletonComponent } from "@bari77/gc-ui";
+import { SkeletonComponent } from "@gamerscommunity-dev/gc-ui";
 import { firstValueFrom } from "rxjs";
 import { Item } from "../../features/items/item.model";
 import { ItemsService } from "../../features/items/items.service";

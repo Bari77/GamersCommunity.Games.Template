@@ -1,4 +1,4 @@
-import { createGatewayListHandler } from "@bari77/gc-msw";
+import { createGatewayListHandler } from "@gamerscommunity-dev/gc-msw";
 import { environment } from "../environments/environment";
 import { mockItems } from "./catalog/items";
 
