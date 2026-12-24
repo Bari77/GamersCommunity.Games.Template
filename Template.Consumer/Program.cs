@@ -34,6 +34,8 @@ public class Program
                 // When the game needs Platform mute / Whispers / friends checks:
                 // services.AddPlatformRpcClients(); // GamersCommunity.Core.Platform
                 // services.AddRealtimeEventPublisher();
+                // Once the game stores something about a player (their data in the account file, erased with the account):
+                // services.AddAccountData<AccountDataProvider>(); // GamersCommunity.Core.AccountData, docs/ACCOUNT_DATA.md
                 services.Scan(scan => scan
                     .FromAssembliesOf(typeof(AppSettings))
                     .AddClasses(c => c.AssignableTo<IBusService>())
